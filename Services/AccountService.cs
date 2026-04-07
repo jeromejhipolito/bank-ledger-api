@@ -45,7 +45,7 @@ public class AccountService
     }
 
     // DEPOSIT — with idempotency check
-    public async Task<AccountEvent> Deposit(Guid accountId, decimal amount, string? description, string? idempotencyKey)
+    public async Task<AccountEvent> Deposit(Guid accountId, decimal amount, string? description = null, string? idempotencyKey = null)
     {
         // Idempotency check — same pattern as your MerchantFlow
         if (idempotencyKey != null)
@@ -78,7 +78,7 @@ public class AccountService
     }
 
     // WITHDRAW — with balance check
-    public async Task<AccountEvent> Withdraw(Guid accountId, decimal amount, string? description, string? idempotencyKey)
+    public async Task<AccountEvent> Withdraw(Guid accountId, decimal amount, string? description = null, string? idempotencyKey = null)
     {
         if (idempotencyKey != null)
         {
@@ -114,7 +114,7 @@ public class AccountService
 
     // TRANSFER — Saga pattern (debit + credit as a unit)
     public async Task<(AccountEvent debit, AccountEvent credit)> Transfer(
-        Guid fromAccountId, Guid toAccountId, decimal amount, string? description, string? idempotencyKey)
+        Guid fromAccountId, Guid toAccountId, decimal amount, string? description = null, string? idempotencyKey = null)
     {
         if (idempotencyKey != null)
         {
